@@ -1,0 +1,329 @@
+/* Smartway Practitioner Manager: admin screens. WordPress-native look, no external libraries. */
+
+/* ---------- Status badges (always with the text label) ---------- */
+.spm-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 600;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.spm-badge--pending { color: #b7791f; background: #fef3c7; }
+.spm-badge--approved { color: #276749; background: #dcfce7; }
+.spm-badge--declined { color: #9b1c1c; background: #fde2e1; }
+.spm-badge--unknown { color: #50575e; background: #f0f0f1; }
+
+.spm-flag {
+	display: inline-block;
+	padding: 0 6px;
+	border: 1px solid #dba617;
+	border-radius: 3px;
+	color: #6e4e00;
+	background: #fcf9e8;
+	font-size: 11px;
+	line-height: 18px;
+	font-weight: 600;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.spm-ref {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.spm-muted { color: #646970; }
+
+.spm-pre {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.spm-tag {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	line-height: 18px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .02em;
+	vertical-align: middle;
+}
+
+/* ---------- Header, tabs, notices ---------- */
+.spm-wrap .spm-tabs { margin-bottom: 16px; }
+.spm-wrap .spm-title-meta { display: inline-block; margin: 0 0 0 8px; vertical-align: middle; }
+.spm-wrap .spm-back { margin: 8px 0 0; }
+.spm-wrap .spm-back a { text-decoration: none; }
+.spm-notice__details { margin: 0 0 8px 18px; list-style: disc; }
+.spm-dev-link { margin: 4px 0 10px; }
+.spm-dev-link input { max-width: 100%; }
+
+/* ---------- Summary cards ---------- */
+.spm-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 16px 0 8px;
+}
+.spm-stat {
+	flex: 1 1 150px;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+	color: #1d2327;
+	text-decoration: none;
+}
+.spm-stat:hover,
+.spm-stat:focus {
+	border-color: #2271b1;
+	color: #1d2327;
+}
+.spm-stat:focus { box-shadow: 0 0 0 2px #2271b1; outline: 2px solid transparent; }
+.spm-stat.is-current { border-color: #2271b1; box-shadow: inset 0 0 0 1px #2271b1; }
+.spm-stat__label { display: block; font-size: 13px; color: #50575e; }
+.spm-stat__value { display: block; margin-top: 4px; font-size: 28px; line-height: 1.2; font-weight: 600; }
+.spm-stat--pending .spm-stat__value { color: #b7791f; }
+.spm-stat--approved .spm-stat__value { color: #276749; }
+.spm-stat--declined .spm-stat__value { color: #9b1c1c; }
+
+.spm-pending-summary { font-size: 14px; }
+.spm-pending-summary a { margin-left: 6px; }
+
+/* ---------- List table ---------- */
+.spm-list-form { position: relative; }
+.spm-default-submit {
+	position: absolute !important;
+	left: -9999px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.spm-wrap .tablenav .spm-bulk-notify {
+	display: inline-block;
+	margin: 0 6px 0 2px;
+	line-height: 30px;
+	vertical-align: middle;
+}
+.spm-wrap .tablenav .spm-bulk-notify[hidden] { display: none; }
+.spm-wrap .tablenav .spm-date-filter label { line-height: 30px; vertical-align: middle; }
+.spm-wrap .tablenav .spm-date-filter input[type="date"] {
+	min-height: 30px;
+	max-width: 150px;
+	vertical-align: middle;
+}
+.spm-wrap .tablenav .spm-clear-filters { line-height: 30px; margin-left: 4px; }
+.spm-search-help { margin-top: 0; }
+
+.wp-list-table.spm_applications .column-id { width: 7.5em; }
+.wp-list-table.spm_applications .column-name { width: 16%; }
+.wp-list-table.spm_applications .column-phone { width: 9em; }
+.wp-list-table.spm_applications .column-status { width: 7.5em; }
+.wp-list-table.spm_applications .column-submitted_at,
+.wp-list-table.spm_applications .column-updated_at { width: 10em; }
+.wp-list-table.spm_applications .column-actions { width: 17em; }
+.wp-list-table.spm_applications td { word-wrap: break-word; }
+
+.spm-wrap .row-actions .spm-link-button {
+	padding: 0;
+	min-height: 0;
+	border: 0;
+	background: none;
+	color: #2271b1;
+	font-size: 13px;
+	line-height: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+.spm-wrap .row-actions .spm-link-button:hover,
+.spm-wrap .row-actions .spm-link-button:focus { color: #135e96; text-decoration: underline; }
+.spm-wrap .row-actions .decline a,
+.spm-wrap .row-actions .revoke a { color: #b32d2e; }
+
+.spm-row-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.spm-row-buttons .button { margin: 0; }
+
+.spm-wrap .button.spm-button-danger,
+.spm-box .button.spm-button-danger {
+	color: #b32d2e;
+	border-color: #b32d2e;
+	background: #fff;
+}
+.spm-wrap .button.spm-button-danger:hover,
+.spm-wrap .button.spm-button-danger:focus {
+	color: #8a2424;
+	border-color: #8a2424;
+	background: #fcf0f1;
+}
+.spm-wrap .button.spm-button-danger:focus { box-shadow: 0 0 0 1px #8a2424; }
+
+/* ---------- Cards and definition lists ---------- */
+.spm-card {
+	box-sizing: border-box;
+	margin: 0 0 20px;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+.spm-card > h2,
+.spm-card > h3 {
+	margin: 0 0 12px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.spm-dl {
+	display: grid;
+	grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+	gap: 8px 16px;
+	margin: 0;
+}
+.spm-dl dt { font-weight: 600; color: #50575e; }
+.spm-dl dd { margin: 0; min-width: 0; word-wrap: break-word; }
+.spm-dl--compact { grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin-bottom: 12px; }
+.spm-dl--nested { grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; }
+.spm-dl--report { margin-bottom: 12px; }
+.spm-internal { padding: 8px 10px; border-left: 4px solid #dba617; background: #fcf9e8; }
+
+/* ---------- Details screen ---------- */
+.spm-details__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 20px;
+	align-items: start;
+	margin-top: 16px;
+}
+.spm-flag-notice { margin-top: 12px; }
+.spm-actions .button-large { margin: 0 6px 8px 0; }
+.spm-inline-form { display: inline-block; margin: 0; }
+.spm-actions .description { margin-top: 4px; }
+
+.spm-panel {
+	margin-top: 12px;
+	padding: 12px 14px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+.spm-panel[hidden] { display: none; }
+.spm-panel h3 { margin: 0 0 8px; font-size: 14px; }
+.spm-panel__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 0; }
+
+.spm-field { margin: 0 0 12px; padding: 6px 0 6px 10px; }
+.spm-field label { display: block; margin-bottom: 4px; font-weight: 600; }
+.spm-field textarea { box-sizing: border-box; width: 100%; }
+.spm-field--public { border-left: 4px solid #2271b1; }
+.spm-field--internal { border-left: 4px solid #dba617; }
+
+.spm-timeline { margin: 0; padding: 0; list-style: none; }
+.spm-timeline__item {
+	position: relative;
+	margin: 0 0 0 6px;
+	padding: 0 0 14px 18px;
+	border-left: 2px solid #dcdcde;
+}
+.spm-timeline__item:last-child { padding-bottom: 0; }
+.spm-timeline__item::before {
+	content: "";
+	position: absolute;
+	left: -6px;
+	top: 4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+.spm-timeline__item--approved::before { background: #276749; }
+.spm-timeline__item--declined::before,
+.spm-timeline__item--revoked::before { background: #9b1c1c; }
+.spm-timeline__item--submitted::before,
+.spm-timeline__item--reopened::before { background: #b7791f; }
+.spm-timeline__item--notification_failed::before { background: #d63638; }
+.spm-timeline__meta { margin-top: 2px; color: #646970; font-size: 12px; }
+.spm-timeline__msg { margin-top: 4px; }
+
+/* ---------- Email previews ---------- */
+.spm-previews {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+	gap: 20px;
+}
+.spm-preview h3 { margin: 0 0 8px; font-size: 14px; }
+.spm-preview__frame {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 720px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f5f4ef;
+}
+.spm-preview__text { margin-top: 10px; }
+.spm-preview__text pre {
+	max-height: 320px;
+	overflow: auto;
+	padding: 10px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+/* ---------- Import and settings ---------- */
+.spm-tab > h2 { margin-top: 8px; }
+.spm-list { margin-left: 18px; list-style: disc; }
+.spm-mig-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.spm-table-scroll { max-width: 100%; overflow-x: auto; }
+.spm-report-table { margin-bottom: 8px; }
+.spm-report h4 { margin: 16px 0 8px; }
+.spm-summary-table { max-width: 820px; }
+.spm-summary-table th { width: auto; font-weight: 600; }
+.spm-summary-table .spm-summary-sub th { padding-left: 28px; font-weight: 400; color: #50575e; }
+.spm-summary-table .spm-num { width: 8em; text-align: right; font-variant-numeric: tabular-nums; }
+
+.spm-danger-zone {
+	box-sizing: border-box;
+	max-width: 820px;
+	margin: 16px 0 0;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #d63638;
+	border-radius: 8px;
+}
+.spm-danger-zone h3 { margin: 0 0 8px; color: #b32d2e; }
+
+/* ---------- Meta box on the form submission screen ---------- */
+.spm-box p { margin: 8px 0; }
+.spm-box__flag .spm-flag { margin-right: 4px; }
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 1100px) {
+	.spm-details__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 782px) {
+	.spm-stat { flex-basis: calc(50% - 6px); }
+	.spm-stat__value { font-size: 24px; }
+	.spm-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+	.spm-dl dd { margin-bottom: 10px; }
+	.spm-wrap .tablenav .spm-date-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+	.spm-wrap .tablenav .spm-date-filter input[type="date"] { max-width: none; }
+	.spm-wrap .tablenav .spm-bulk-notify { line-height: 40px; }
+	.spm-wrap .spm-title-meta { display: block; margin: 6px 0 0; }
+	.spm-row-buttons .button { min-height: 32px; }
+	.spm-preview__frame { height: 560px; }
+}
